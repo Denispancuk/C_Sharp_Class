@@ -10,35 +10,18 @@
         }
         static void Task2()
         {
-            int max = 0;
-            int min = 0;
-            int sum = 0;
+            int[] Numbers = new int[5];
             int dobutok = 1;
-            for (int i = 1; i <= 5; i++)
+            for (int i = 0; i < Numbers.Length; i++)
             {
-                int temp = int.Parse(Console.ReadLine());
-                if (i == 1)
-                {
-                    max = temp;
-                    min = temp;
-                    sum = temp;
-                    dobutok = temp;
-                }
-                else
-                {
-                    if (temp > max)
-                    {
-                        max = temp;
-                    }
-                    if (temp < min)
-                    {
-                        min = temp;
-                    }
-                    sum += temp;
-                    dobutok *= temp;
-                }
+                Console.Write("\nEnter number: ");
+                Numbers[i] = int.Parse(Console.ReadLine());
+                dobutok *= Numbers[i];
                 
             }
+            int max = Numbers.Max();
+            int min = Numbers.Min();
+            int sum = Numbers.Sum();
             Console.WriteLine($"Max: {max}");
             Console.WriteLine($"Min: {min}");
             Console.WriteLine($"Sum: {sum}");
@@ -46,8 +29,9 @@
         }
         static void Task3()
         {
+            Console.Write("Enter six-digit number: ");
             string temp = Console.ReadLine();
-            Console.WriteLine(temp.Reverse());
+            Console.WriteLine(temp.Reverse().ToArray());
             Console.WriteLine("\n");
         }
         static void Task4()
@@ -59,37 +43,22 @@
 
             int FibonachiPrev = 0;
             int FibonachiNext = 1;
+            int min = Math.Min(FirstRange, SecondRange);
+            int max = Math.Max(FirstRange, SecondRange);
+            while (FibonachiPrev <= max)
+            {
+                if (FibonachiPrev >= min)
+                {
+                    Console.Write(FibonachiPrev + " ");
+                }
 
-            if (FirstRange > SecondRange)
-            {
-                while (FibonachiPrev <= FirstRange)
-                {
-                    if (FibonachiPrev >= SecondRange)
-                    {
-                        Console.Write(FibonachiPrev + " ");
-                    }
-                    int temp = FibonachiPrev + FibonachiNext;
-                    FibonachiPrev = FibonachiNext;
-                    FibonachiNext = temp;
-                }
-            }
-            else
-            {
-                while (FibonachiPrev <= SecondRange)
-                {
-                    if (FibonachiPrev >= FirstRange)
-                    {
-                        Console.Write(FibonachiPrev + " ");
-                    }
-                    int temp = FibonachiPrev + FibonachiNext;
-                    FibonachiPrev = FibonachiNext;
-                    FibonachiNext = temp;
-                }
+                int temp = FibonachiPrev + FibonachiNext;
+                FibonachiPrev = FibonachiNext;
+                FibonachiNext = temp;
             }
             Console.WriteLine();
         }
-
-        static void Task5()
+            static void Task5()
         {
             int A = int.Parse(Console.ReadLine());
             int B = int.Parse(Console.ReadLine());
@@ -117,6 +86,32 @@
                 }
             }
         }
+        static void Task6()
+        {
+            Console.Write("Enter a length: ");
+            int lenght = int.Parse(Console.ReadLine());
+            Console.Write("Enter a symbol: ");
+            char symbol = char.Parse(Console.ReadLine());
+            Console.Write("1.horizontal\n2.vertical\nEnter you number[1-2]: ");
+            int napryam = int.Parse(Console.ReadLine());
+            for (int i = 0; i < lenght; i++)
+            {
+                if (napryam == 1)
+                {
+                    Console.Write(symbol);
+                }
+                else if (napryam == 2)
+                {
+                    Console.WriteLine(symbol);
+                }
+                else
+                {
+                    Console.WriteLine("Wrong napryam!");
+                    break;
+                }
+            }
+
+        }
 
         static void Main(string[] args)
         {
@@ -125,6 +120,7 @@
             Task3();
             Task4();
             Task5();
+            Task6();
         }
     }
 }
